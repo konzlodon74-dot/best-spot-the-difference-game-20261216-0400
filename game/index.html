@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Conservatory - Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="gear" aria-hidden="true">&#9881;</div>
+      <div>
+        <h1>The Clockwork Conservatory</h1>
+        <p id="levelName">Level 1: Dawn Glasshouse</p>
+      </div>
+    </div>
+    <div id="counter" aria-live="polite"><strong id="leftNum">9</strong><span>differences left</span></div>
+    <div class="stats">
+      <div class="stat"><label>Time</label><strong id="timer">3:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">x1</strong></div>
+      <div class="stat"><label>Hearts</label><strong id="hearts">&#10084;&#10084;&#10084;</strong></div>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+  <section id="controls">
+    <nav id="levels" aria-label="Levels">
+      <button data-level="1" class="lvl active">1 Dawn</button>
+      <button data-level="2" class="lvl">2 Orchid</button>
+      <button data-level="3" class="lvl">3 Moonlit</button>
+    </nav>
+    <div id="dots" aria-label="Progress"></div>
+    <div class="actions">
+      <button id="hintBtn">Hint (<span id="hints">3</span>) [H]</button>
+      <button id="restartBtn">Restart [R]</button>
+    </div>
+  </section>
+  <section id="panels">
+    <figure class="panel" id="panelLeft"><figcaption>Original</figcaption><div class="stage" id="stageLeft"></div></figure>
+    <figure class="panel" id="panelRight"><figcaption>The Twin</figcaption><div class="stage" id="stageRight"></div></figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="overlayTitle">Level complete</h2>
+        <p id="overlayText"></p>
+        <button id="nextBtn">Next level</button>
+      </div>
+    </div>
+  </section>
+  <footer>Click either picture where they differ. A wrong click costs a heart and 5 seconds. Keys: H hint, R restart, 1-3 choose level. Find all 9 before the conservatory clock runs out.</footer>
+  <div id="toast" aria-live="polite"></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
